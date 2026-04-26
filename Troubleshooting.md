@@ -57,6 +57,23 @@ Common symptoms and what to check.
 
 ## Container / deployment issues
 
+### `ERROR: The Compose file './docker-compose.yml' is invalid because: Unsupported config option for services: 'incident-manager'`
+You're running **legacy `docker-compose` v1** (the Python standalone binary, end-of-life since 2023). HIM's compose file uses the modern Compose Spec which requires Compose v2.
+
+**Fix (recommended):** use `docker compose` (with a *space*) instead of `docker-compose` (with a hyphen):
+```bash
+docker compose up -d
+```
+
+If `docker compose` isn't found:
+- **Debian/Ubuntu:** `sudo apt install docker-compose-plugin`
+- **macOS / Windows:** Docker Desktop ships with it
+- **Other Linux:** https://docs.docker.com/compose/install/linux/
+
+**Workaround if you can't update:** add `version: "3.8"` to the top of `docker-compose.yml`. Legacy v1 will accept the file. Modern Compose prints a deprecation warning but still works.
+
+
+
 ### TrueNAS says "range of CPUs is from 0.01 to 20.00"
 - You entered CPU as `1000m` — TrueNAS wants decimal format
 - Fix: CPU = `1` (for one core), `0.5` (half core), etc.
